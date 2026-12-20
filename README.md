@@ -16,7 +16,11 @@ Tested with Pipecat 1.18.0 and 1.19.0.
 
 ## Prerequisites
 
-A LimOps API key with the `voiceai:realtime` scope, set as `LIMOPS_API_KEY`.
+1. [Create a LimOps account](https://www.limops.net/inscription).
+2. [Create an API key](https://www.limops.net/settings/api-tokens) with the `voiceai:realtime` scope, which isn't granted by default.
+3. Set it as `LIMOPS_API_KEY` in your environment.
+
+The voices, languages and events are in the [API documentation](https://www.limops.net/api/docs/realtime).
 
 ## Usage
 
