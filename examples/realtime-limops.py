@@ -85,7 +85,7 @@ Respond in English.""",
                 audio=AudioConfiguration(
                     # Transcribes the user as they speak, in this language.
                     input=AudioInput(transcription=InputAudioTranscription(language="en")),
-                    output=AudioOutput(voice="marin"),
+                    output=AudioOutput(voice="limops"),
                 ),
             ),
         ),

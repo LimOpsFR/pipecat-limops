@@ -106,7 +106,7 @@ class LimOpsRealtimeLLMService(OpenAIRealtimeLLMService):
                 session_properties=SessionProperties(
                     audio=AudioConfiguration(
                         input=AudioInput(transcription=InputAudioTranscription(language="fr")),
-                        output=AudioOutput(voice="marin"),
+                        output=AudioOutput(voice="limops"),
                     ),
                 ),
             ),
