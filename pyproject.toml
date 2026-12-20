@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-limops"
+version = "0.1.0"
+description = "Pipecat service for the LimOps Realtime API (speech-to-speech)"
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "LimOps" }]
+keywords = ["voice", "ai", "realtime", "audio", "pipecat", "limops"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+# The service extends Pipecat's OpenAI Realtime one, whose internals change after 1.19.
+dependencies = ["pipecat-ai>=1.18.0,<1.20", "websockets"]
+
+[project.urls]
+Documentation = "https://www.limops.net/api/docs/realtime"
+Source = "https://github.com/LimOpsFR/pipecat-limops"
+Changelog = "https://github.com/LimOpsFR/pipecat-limops/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff", "pyright"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_limops"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["D", "I", "F"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"examples/*" = ["D"]
+
+[tool.pyright]
+# Settings and events narrow the types of their base classes, as in Pipecat itself.
+reportIncompatibleVariableOverride = false
