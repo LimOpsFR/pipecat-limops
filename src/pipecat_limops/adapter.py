@@ -20,9 +20,9 @@ from pipecat.services.openai.realtime import events
 class LimOpsRealtimeLLMAdapter(OpenAIRealtimeLLMAdapter):
     """LLM adapter for the LimOps Realtime API.
 
-    The API follows the OpenAI Realtime protocol, but only the model adds
-    function calls to its conversation. The calls of a context message, and
-    their results, become system messages instead.
+    The API follows the OpenAI Realtime protocol: the function calls of a
+    context message go in as ``function_call`` items, and their results as
+    ``function_call_output`` items, as for OpenAI Realtime.
     """
 
     @property
@@ -68,8 +68,8 @@ class LimOpsRealtimeLLMAdapter(OpenAIRealtimeLLMAdapter):
     def to_conversation_items(self, message: LLMContextMessage) -> list[events.ConversationItem]:
         """Convert a context message to the conversation items that carry it.
 
-        A message's text becomes a message item, and so does each function
-        call and each function call's result. A result that has yet to arrive
+        A message's text becomes a message item, each function call a
+        ``function_call`` item and each result a ``function_call_output`` item. A result that has yet to arrive
         gets no item, and neither does an ``LLMSpecificMessage``.
 
         Args:
@@ -85,14 +85,18 @@ class LimOpsRealtimeLLMAdapter(OpenAIRealtimeLLMAdapter):
         if msg.get("role") == "tool":
             if text == "IN_PROGRESS":
                 return []
-            call_id = msg["tool_call_id"]
-            return [self.message_item(f"Result of function call {call_id}: {text}", "system")]
+            return [
+                events.ConversationItem(
+                    type="function_call_output", call_id=msg["tool_call_id"], output=text
+                )
+            ]
         items = [self.message_item(text, msg.get("role"))] if text else []
         items.extend(
-            self.message_item(
-                f"The assistant made function call {tool_call['id']}: "
-                f"{tool_call['function']['name']}({tool_call['function']['arguments']})",
-                "system",
+            events.ConversationItem(
+                type="function_call",
+                call_id=tool_call["id"],
+                name=tool_call["function"]["name"],
+                arguments=tool_call["function"]["arguments"],
             )
             for tool_call in msg.get("tool_calls") or []
         )

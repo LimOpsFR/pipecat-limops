@@ -364,7 +364,7 @@ async def test_text_output_leaves_a_text_to_the_tts_service():
 
 
 @pytest.mark.asyncio
-async def test_the_function_calls_of_a_history_go_in_as_system_messages():
+async def test_the_function_calls_of_a_history_go_in():
     call = {"name": "book", "arguments": '{"size": 2}'}
     server = _server()
     await run_realtime(
@@ -385,14 +385,13 @@ async def test_the_function_calls_of_a_history_go_in_as_system_messages():
     )
 
     items = _created_items(server)
-    assert [(i["type"], i["role"]) for i in items] == [
-        ("message", "user"),
-        ("message", "system"),
-        ("message", "system"),
-    ]
-    call_text, result_text = (i["content"][0]["text"] for i in items[1:])
-    assert "call_1" in call_text and 'book({"size": 2})' in call_text
-    assert "call_1" in result_text and "booked" in result_text
+    assert [i["type"] for i in items] == ["message", "function_call", "function_call_output"]
+    assert (items[1]["call_id"], items[1]["name"], items[1]["arguments"]) == (
+        "call_1",
+        "book",
+        '{"size": 2}',
+    )
+    assert (items[2]["call_id"], items[2]["output"]) == ("call_1", "booked")
 
 
 @pytest.mark.asyncio

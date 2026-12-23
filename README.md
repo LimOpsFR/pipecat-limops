@@ -89,8 +89,6 @@ Then open http://localhost:7860/client. To build your own agent, start from
 
 - **Changes to the context**: the model sees the messages you add with an `LLMMessagesAppendFrame`. An
   `LLMMessagesUpdateFrame` or an `LLMMessagesTransformFrame` only changes the `LLMContext`.
-- **Function calls of a history**: the API only takes the calls that its model makes, so those of a
-  restored conversation, and their results, go in as system messages.
 - **Images**: they are ignored, with a warning.
 - **Session length**: the API ends a session after one hour. The service then pushes a permanent error.
 
