@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - The function calls of a restored context, and their results, go in as `function_call` and
   `function_call_output` items instead of system messages.

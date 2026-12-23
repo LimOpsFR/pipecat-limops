@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pipecat-limops"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pipecat service for the LimOps Realtime API (speech-to-speech)"
 readme = "README.md"
 license = "BSD-2-Clause"
